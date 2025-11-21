@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-section">
+    <view class="user-info">
+      <!-- 已登录状态 -->
+      <view wx:if="{{hasUserInfo}}" class="logged-in">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="user-details">
+          <text class="nickname">{{userInfo.nickName}}</text>
+          <text class="login-status">{{loginStatus}}</text>
+          <text wx:if="{{lastLoginTime}}" class="login-time">登录时间：{{lastLoginTime}}</text>
+        </view>
+      </view>
+      
+      <!-- 未登录状态 -->
+      <view wx:else class="not-logged-in">
+        <view wx:if="{{canIUseOpenData}}" class="open-data-avatar">
+          <open-data type="userAvatarUrl" class="default-avatar"></open-data>
+        </view>
+        <view wx:else class="default-avatar">
+          <text class="avatar-placeholder">👤</text>
+        </view>
+        <view class="user-details">
+          <text class="nickname">未登录</text>
+          <text class="login-status">{{loginStatus}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 登录/退出按钮 -->
+    <view class="action-buttons">
+      <button wx:if="{{hasUserInfo}}" class="logout-btn" bindtap="logout">退出登录</button>
+      <button wx:elif="{{canIUseGetUserProfile && !isLoginProcessing}}" class="login-btn" bindtap="getUserProfile">微信登录</button>
+      <button wx:elif="{{canIUseGetUserProfile && isLoginProcessing}}" class="login-btn processing" disabled>登录中...</button>
+      <button wx:else class="login-btn" open-type="getUserInfo" bindgetuserinfo="getUserInfoOld">微信登录</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,49 @@
+<!--pages/random/random.wxml-->
+<view class="container">
+  <view class="content-wrapper">
+    <image class="choose-number-image" src="/images/choose_number1.png" mode="widthFix"></image>
+    <view class="line-container {{isViewMode ? 'view-mode' : ''}}">
+      <image class="back-icon" src="/icons/back.png" bindtap="goBack"></image>
+      <image class="line-image" src="/images/line.png" mode="widthFix"></image>
+      <image class="setting-icon" src="/icons/switch.png" bindtap="showSettings"></image>
+    </view>
+    
+    <!-- 查看模式的时间显示 -->
+    <view class="view-time-container" wx:if="{{isViewMode}}">
+      <text class="view-time-text">{{viewRecord.time}}</text>
+    </view>
+    
+    <view class="boxes-container {{isViewMode ? 'view-mode' : ''}}">
+      <view class="rounded-box box-1">
+        <text class="box-text">最小值</text>
+        <input class="box-input {{isViewMode ? 'view-mode' : ''}}" type="number" placeholder="0" value="{{minValue}}" bindinput="onMinInput" disabled="{{isViewMode}}" />
+        <image class="box-icon" src="/images/min.png"></image>
+      </view>
+      <view class="rounded-box box-2">
+        <text class="box-text">最大值</text>
+        <input class="box-input {{isViewMode ? 'view-mode' : ''}}" type="number" placeholder="100" value="{{maxValue}}" bindinput="onMaxInput" disabled="{{isViewMode}}" />
+        <image class="box-icon" src="/images/max.png"></image>
+      </view>
+      <view class="rounded-box box-3">
+        <text class="box-text">数量</text>
+        <input class="box-input {{isViewMode ? 'view-mode' : ''}}" type="number" placeholder="1" value="{{countValue}}" bindinput="onCountInput" disabled="{{isViewMode}}" />
+        <image class="box-icon" src="/images/num.png"></image>
+      </view>
+    </view>
+    <view class="switch-container">
+      <switch class="repeat-switch" checked="{{allowRepeat}}" bindchange="onRepeatChange" disabled="{{isViewMode}}" />
+      <text class="switch-text">允许数字重复</text>
+    </view>
+    <view class="generate-container">
+      <view class="generate-btn {{isViewMode ? 'view-mode-btn' : ''}}" bindtap="{{isViewMode ? 'exitViewMode' : 'generateNumbers'}}">{{isViewMode ? '退出查看历史记录' : '生成'}}</view>
+    </view>
+    <view class="result-container">
+      <text class="error-message" wx:if="{{errorMessage}}">{{errorMessage}}</text>
+      <view class="numbers-grid" wx:if="{{generatedNumbers.length > 0}}">
+        <view class="number-item" wx:for="{{generatedNumbers}}" wx:key="index" style="background-color: {{item.color}}">
+          <text class="number-text">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,78 @@
+<!--pages/utility/utility.wxml-->
+<view class="container">
+  <view class="content-wrapper">
+    <image class="average-cost-image" src="/images/average_cost1.png" mode="widthFix"></image>
+    <view class="line-container">
+      <image class="back-icon" src="/icons/back.png" bindtap="goBack"></image>
+      <image class="line-image" src="/images/line.png" mode="widthFix"></image>
+      <image class="setting-icon" src="/icons/ashbin.png" catchtap="toggleDeleteMode"></image>
+    </view>
+    
+    <!-- 费用输入框 -->
+    <view class="boxes-container">
+      <view class="rounded-box box-1">
+        <text class="box-text">水费</text>
+        <input class="box-input" type="digit" placeholder="0" value="{{waterCost}}" bindinput="onWaterCostInput" disabled="{{deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset')}}" />
+        <image class="box-icon" src="/images/water.png"></image>
+      </view>
+      <view class="rounded-box box-2">
+        <text class="box-text">电费</text>
+        <input class="box-input" type="digit" placeholder="0" value="{{electricityCost}}" bindinput="onElectricityCostInput" disabled="{{deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset')}}" />
+        <image class="box-icon" src="/images/electricity.png"></image>
+      </view>
+      <view class="rounded-box box-3">
+        <text class="box-text">其他费用</text>
+        <input class="box-input" type="digit" placeholder="0" value="{{otherCost}}" bindinput="onOtherCostInput" disabled="{{deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset')}}" />
+        <image class="box-icon" src="/images/other.png"></image>
+      </view>
+    </view>
+    
+    <!-- 用户管理区域 -->
+    <view class="users-container">
+      <view class="user-container {{item.selected ? 'selected' : ''}}" wx:for="{{users}}" wx:key="id" bindtap="selectUser" data-index="{{index}}">
+        <view class="user-header">
+          <text class="user-number">No.{{item.id}}</text>
+          <image class="user-icon" src="/images/child.png"></image>
+        </view>
+        <view class="user-content {{item.selected ? 'selected-content' : ''}}">
+          <view class="user-input-row">
+            <view class="user-input-group name-group {{item.hasError && (!item.userName || item.userName === '') ? 'error-input' : ''}}">
+              <text class="user-label">代称：</text>
+              <input class="user-name-input" type="text" placeholder="请输入代称" value="{{item.userName}}" bindinput="onUserNameInput" data-index="{{index}}" disabled="{{deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset')}}" />
+            </view>
+            <view class="user-input-group ratio-group {{item.hasError && (!item.userRatio || item.userRatio === '') ? 'error-input' : ''}}">
+              <text class="ratio-label">比例：</text>
+              <input class="user-ratio-input" type="number" placeholder="天数" value="{{item.userRatio}}" bindinput="onUserRatioInput" data-index="{{index}}" disabled="{{deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset')}}" />
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 占位符，保持布局稳定 -->
+      <view class="user-spacer" wx:if="{{users.length === 0}}"></view>
+    </view>
+    
+    <!-- 结果展示框 -->
+    <view class="result-container" wx:if="{{showResult}}">
+      <view class="total-amount">总金额：{{totalAmount}}</view>
+      <view class="user-results">
+        <view class="user-result-item" wx:for="{{userResults}}" wx:key="index">
+          <text class="user-name">{{item.name}}</text>需要平摊的费用为：<text class="user-amount">{{item.amount}}</text>【<text class="user-ratio">{{item.ratio}}</text>】
+        </view>
+      </view>
+    </view>
+    
+    <!-- 添加按钮 -->
+    <view class="add-box" wx:if="{{!showResult && !(deleteMode === 'select' && (bottomButtonAction === 'back' || bottomButtonAction === 'delete' || bottomButtonAction === 'reset'))}}" bindtap="addUser">
+      <image class="add-icon" src="/icons/add-circle.png"></image>
+      <text class="add-text">添加</text>
+    </view>
+    
+    <!-- 查询按钮容器 -->
+    <view class="query-container">
+      <view class="query-btn {{showResult ? 'back-query' : (deleteMode === 'select' ? (bottomButtonAction === 'delete' ? 'delete-mode' : (bottomButtonAction === 'reset' ? 'reset-mode' : 'select-mode')) : '')}}" 
+            bindtap="handleBottomButton">
+        {{showResult ? '返回查询' : bottomButtonText}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,487 @@
+/* pages/utility/utility.wxss */
+page {
+  background-color: #ffffff !important;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0 auto;
+  gap: 0;
+  border: none;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 10%;
+  margin-bottom: 0;
+  padding: 0 0 150rpx 0;
+  background-color: #ffffff;
+  border: none;
+  min-height: calc(100vh - 10%);
+}
+
+.average-cost-image {
+  width: 60%;
+  height: auto;
+  display: block;
+  vertical-align: bottom;
+  margin-bottom: 4%;
+}
+
+.line-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  margin-top: 0;
+  line-height: 0;
+}
+
+.back-icon {
+  width: 8%;
+  height: 60rpx;
+  z-index: 12;
+  object-fit: contain;
+  margin-left: 3.5%;
+  margin-right: 3.5%;
+  position: relative;
+}
+
+.line-image {
+  width: 70%;
+  height: auto;
+}
+
+.setting-icon {
+  width: 12%;
+  height: 80rpx;
+  z-index: 11;
+  object-fit: contain;
+  margin-left: 3.5%;
+  margin-right: 3.5%;
+  cursor: pointer;
+  padding: 10rpx;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.boxes-container {
+  width: 80%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx; /* 减少上边距，让费用框更接近上方内容 */
+}
+
+.rounded-box {
+  width: 30%;
+  height: 200rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.box-text {
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+  margin-bottom: 8rpx;
+  line-height: 1.2;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 5rpx;
+  position: relative;
+  z-index: 3;
+}
+
+.box-input {
+  width: 80%;
+  height: 50rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 28rpx;
+  background-color: white;
+  position: relative;
+  z-index: 3;
+}
+
+.box-icon {
+  width: 50rpx;
+  height: 70rpx;
+  object-fit: contain;
+  position: absolute;
+  bottom: 10rpx;
+  right: 10rpx;
+  z-index: 2;
+}
+
+.user-container {
+  margin-top: 30rpx;
+  width: 80%;
+  position: relative;
+  box-sizing: border-box; /* 确保边框和内边距包含在宽度内 */
+}
+
+.user-container.selected {
+  border-radius: 20rpx;
+  position: relative;
+}
+
+.user-container.selected .user-header {
+  border: none;
+  border-radius: 20rpx 20rpx 0 0;
+  position: relative;
+  z-index: 1;
+}
+
+.user-container.selected .user-content {
+  border: none;
+  border-radius: 0 0 20rpx 20rpx;
+  position: relative;
+  z-index: 1;
+  margin-top: -2rpx;
+}
+
+/* 选中框 - 使用绝对定位 */
+.user-container.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2rpx solid #ff4444;
+  border-radius: 20rpx;
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+
+.users-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 20rpx; /* 进一步减少最小高度 */
+  position: relative;
+}
+
+.user-spacer {
+  width: 80%;
+  height: 20rpx; /* 进一步减少占位符高度 */
+  margin-top: 15rpx;
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: white;
+  padding: 20rpx 20rpx 10rpx;
+  border-radius: 15rpx 15rpx 0 0;
+  position: relative;
+  z-index: 4;
+}
+
+.user-number {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.user-icon {
+  width: 80rpx;
+  height: 80rpx;
+  object-fit: contain;
+}
+
+.user-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  width: 100%;
+  background-color: #f5f5f5;
+  padding: 30rpx 40rpx 30rpx;
+  border-radius: 0 0 20rpx 20rpx;
+  box-sizing: border-box;
+  margin-top: -2rpx;
+  min-height: 150rpx;
+}
+
+.user-content.selected-content {
+  background-color: #ffcccc;
+}
+
+.user-input-row {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.user-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.user-input-group.name-group {
+  flex: 2;
+  min-width: 0;
+}
+
+.user-input-group.ratio-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-label {
+  font-size: 22rpx;
+  color: #333;
+  white-space: nowrap;
+  overflow: visible;
+  line-height: 1.2;
+  height: auto;
+  margin-left: 10rpx;
+}
+
+.user-name-input {
+  width: 100%;
+  height: 50rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 15rpx;
+  font-size: 26rpx;
+  background-color: white;
+  padding: 0 15rpx;
+  box-sizing: border-box;
+}
+
+.ratio-label {
+  font-size: 22rpx;
+  color: #333;
+  white-space: nowrap;
+  overflow: visible;
+  line-height: 1.2;
+  height: auto;
+  margin-left: 10rpx;
+}
+
+.user-ratio-input {
+  width: 100%;
+  height: 50rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 15rpx;
+  font-size: 26rpx;
+  background-color: white;
+  padding: 0 15rpx;
+  box-sizing: border-box;
+}
+
+/* 添加按钮 */
+.add-box {
+  margin-top: 15rpx; /* 减少上边距，让添加框更接近费用框 */
+  margin-bottom: 0rpx;
+  width: 80%;
+  height: 250rpx;
+  background-color: #f5f5f5;
+  border-radius: 20rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  border: 2rpx solid #ddd;
+  flex-direction: row; /* 改为横向布局 */
+  gap: 15rpx; /* 图标和文字之间的间距 */
+}
+
+.add-icon {
+  width: 40rpx;
+  height: 40rpx;
+  object-fit: contain;
+}
+
+.add-text {
+  font-size: 36rpx; /* 增大字体大小 */
+  color: #666;
+  font-weight: 500;
+}
+
+/* 结果展示框样式 */
+.result-container {
+  margin: 60rpx auto 140rpx;
+  padding: 40rpx;
+  background-color: #ffffff;
+  border: 4rpx solid #e0e0e0;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 600rpx;
+  min-height: 200rpx;
+}
+
+.total-amount {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.user-results {
+  text-align: left;
+}
+
+.user-result-item {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+  padding: 10rpx 0;
+}
+
+.user-name {
+  color: #2196F3;
+  font-weight: 500;
+}
+
+.user-amount {
+  color: #f44336;
+  font-weight: 600;
+}
+
+.user-ratio {
+  color: #9C27B0;
+  font-weight: 500;
+}
+
+/* 返回查询按钮样式 */
+.back-query {
+  background-color: #2196F3 !important;
+  color: #ffffff !important;
+}
+
+/* 查询按钮容器 */
+.query-container {
+  width: 100%;
+  padding: 30rpx 0 30rpx 0;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  z-index: 10001;
+  border: none;
+  outline: none;
+}
+
+.query-btn {
+  width: 80%;
+  height: 90rpx;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 15rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+.query-btn.select-mode {
+  background-color: #FF9800; /* 橙色 */
+}
+
+.query-btn.reset-mode {
+  background-color: #9C27B0;
+}
+
+.query-btn.delete-mode {
+  background-color: #f44336;
+}
+
+/* 禁用状态样式 */
+.box-input[disabled] {
+  background-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.user-name-input[disabled] {
+  background-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.user-ratio-input[disabled] {
+  background-color: #e0e0e0;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* 错误状态样式 */
+.error-input .user-name-input {
+  border-color: #f44336;
+  background-color: #ffebee;
+}
+
+.error-input .user-ratio-input {
+  border-color: #f44336;
+  background-color: #ffebee;
+}
+
+.error-input .user-label {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.error-input .ratio-label {
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* 验证提示信息样式 */
+.validation-message {
+  width: 80%;
+  margin: 0rpx auto 140rpx;
+  padding: 15rpx 20rpx;
+  background-color: #fff3cd;
+  border: 1rpx solid #ffeaa7;
+  border-radius: 10rpx;
+  box-sizing: border-box;
+}
+
+.validation-text {
+  font-size: 24rpx;
+  color: #856404;
+  line-height: 1.4;
+}

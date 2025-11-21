@@ -1,0 +1,81 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部图片区域 -->
+  <view class="top-image-section">
+    <image class="cabin-image" src="/images/cabin.png" mode="widthFix"></image>
+    
+    <!-- 名人名言区域 - 放在图片上面的底部 -->
+    <view class="quote-section" bindtap="getRandomQuote">
+      <!-- 短名言：同一行显示 -->
+      <view class="quote-text-container" wx:if="{{!currentQuote.isLong}}">
+        <text class="quote-text">{{currentQuote.text}}</text>
+        <text class="quote-author">—— {{currentQuote.author}}</text>
+      </view>
+      
+      <!-- 长名言：分行显示 -->
+      <view class="quote-text-container-long" wx:else>
+        <text class="quote-text-long">{{currentQuote.text}}</text>
+        <text class="quote-author-long">—— {{currentQuote.author}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能卡片区域 -->
+  <view class="features-section">
+    <!-- 随机数生成功能 -->
+    <view class="feature-card-horizontal" bindtap="navigateToRandom">
+      <view class="feature-content-horizontal">
+        <text class="feature-title">随机数生成</text>
+        <text class="feature-desc">多种随机数生成方式，满足不同需求</text>
+      </view>
+      <image class="feature-image" src="/images/choose_number.png" mode="aspectFit"></image>
+    </view>
+
+    <!-- 水电费平摊功能 -->
+    <view class="feature-card-horizontal" bindtap="navigateToUtility">
+      <view class="feature-content-horizontal">
+        <text class="feature-title">水电费平摊</text>
+        <text class="feature-desc">智能计算多人费用分摊，公平合理</text>
+      </view>
+      <image class="feature-image" src="/images/average_cost.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 底部信息区域 -->
+<view class="footer-section">
+  <view class="footer-content">
+    <view class="version-info" bindtap="showVersionNotes">版本说明</view>
+    <view class="version-number">v1.0</view>
+    <view class="author-info" bindtap="showAboutDeveloper">关于作者</view>
+  </view>
+  <view class="copyright-info">© 2025 馨冬万能小屋. All rights reserved.</view>
+</view>
+
+<!-- 版本说明弹窗 -->
+<view class="modal" wx:if="{{showVersionModal}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">版本说明</text>
+      <text class="modal-close" bindtap="hideVersionModal">×</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">{{versionNotes}}</text>
+    </view>
+  </view>
+  <view class="modal-mask" bindtap="hideVersionModal"></view>
+</view>
+
+<!-- 关于作者弹窗 -->
+<view class="modal" wx:if="{{showAboutModal}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">关于作者</text>
+      <text class="modal-close" bindtap="hideAboutModal">×</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">{{aboutDeveloper}}</text>
+    </view>
+  </view>
+  <view class="modal-mask" bindtap="hideAboutModal"></view>
+</view>
+</view>
